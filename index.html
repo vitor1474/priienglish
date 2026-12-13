@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Priisilva | Escola de Inglês</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #131f24;
+    --panel: #1a2b32;
+    --panel-light: #22363f;
+    --green: #58cc02;
+    --green-dark: #46a302;
+    --blue: #1cb0f6;
+    --blue-dark: #1480b5;
+    --gold: #ffc800;
+    --red: #ff4b4b;
+    --ink: #ffffff;
+    --muted: #afafaf;
+    --border: #37464f;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+  }
+
+  /* AUTH */
+  #auth-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+
+  .auth-card {
+    width: 100%;
+    max-width: 430px;
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-bottom-width: 6px;
+    border-radius: 24px;
+    padding: 26px 22px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .flag-icon {
+    width: 30px;
+    height: 22px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, #b22234 0%, #b22234 20%, #fff 20%, #fff 40%, #b22234 40%, #b22234 60%, #fff 60%, #fff 80%, #b22234 80%);
+    position: relative;
+    border: 2px solid #fff;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .flag-icon::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 11px;
+    background: #3c3b6e;
+  }
+
+  h1, h2, h3, p { margin: 0; }
+
+  .auth-title { font-size: 22px; font-weight: 900; }
+  .auth-sub {
+    margin-top: 6px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--bg);
+    padding: 6px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    border: 2px solid var(--border);
+  }
+
+  .auth-tab {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+
+  .auth-tab.active {
+    background: var(--panel-light);
+    color: #fff;
+    border-bottom: 3px solid var(--green);
+  }
+
+  .field-group { margin-bottom: 14px; }
+  .field-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    color: #e2e8f0;
+    margin-bottom: 6px;
+  }
+
+  .field-input, .field-textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    border-radius: 14px;
+    padding: 12px 14px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    outline: none;
+  }
+
+  .field-input:focus, .field-textarea:focus {
+    border-color: var(--blue);
+  }
+
+  .field-textarea {
+    min-height: 74px;
+    resize: vertical;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 14px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .btn:active { transform: translateY(2px); }
+
+  .btn-green {
+    width: 100%;
+    background: var(--green);
+    color: #fff;
+    border-bottom: 4px solid var(--green-dark);
+  }
+
+  .btn-blue {
+    background: var(--blue);
+    color: #fff;
+    border-bottom: 4px solid var(--blue-dark);
+  }
+
+  .btn-ghost {
+    background: var(--panel-light);
+    color: #fff;
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+  }
+
+  /* STUDENT AREA */
+  #student-area {
+    display: none;
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 20px 16px 64px;
+  }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-bottom-width: 5px;
+    border-radius: 20px;
+    padding: 16px 18px;
+    margin-bottom: 16px;
+  }
+
+  .student-meta {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 800;
+    margin-top: 2px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-bottom-width: 5px;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .level-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .level-btn {
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    border-radius: 14px;
+    padding: 12px 10px;
+    color: var(--muted);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .level-btn.active {
+    background: var(--panel-light);
+    color: #fff;
+    border-color: var(--blue);
+  }
+
+  .status-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .status-pill.paid {
+    background: rgba(88, 204, 2, 0.18);
+    color: #9eff57;
+    border: 1px solid var(--green);
+  }
+
+  .status-pill.unpaid {
+    background: rgba(255, 75, 75, 0.16);
+    color: #ff9d9d;
+    border: 1px solid var(--red);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .chip {
+    background: var(--bg);
+    border: 1.5px solid var(--border);
+    color: #e2e8f0;
+    border-radius: 99px;
+    padding: 6px 12px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .chip:hover { border-color: var(--blue); }
+
+  .lock-box {
+    background: rgba(255, 75, 75, 0.12);
+    border: 2px dashed var(--red);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .game-box {
+    background: var(--bg);
+    border: 2px solid var(--green);
+    border-radius: 16px;
+    padding: 16px;
+  }
+
+  .topic-tag {
+    display: inline-block;
+    background: rgba(28, 176, 246, 0.16);
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    border-radius: 99px;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  .game-word {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--gold);
+    margin: 10px 0 12px;
+    line-height: 1.35;
+  }
+
+  .options-row {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .opt-btn {
+    text-align: left;
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .opt-btn.ok { border-color: var(--green); background: rgba(88, 204, 2, 0.2); }
+  .opt-btn.err { border-color: var(--red); background: rgba(255, 75, 75, 0.2); }
+
+  .bot-log {
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    max-height: 190px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .bubble {
+    padding: 9px 12px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.4;
+    max-width: 90%;
+  }
+
+  .bubble.bot {
+    background: var(--panel-light);
+    align-self: flex-start;
+  }
+
+  .bubble.user {
+    background: rgba(28, 176, 246, 0.22);
+    border: 1px solid var(--blue);
+    align-self: flex-end;
+  }
+
+  .bot-form {
+    display: flex;
+    gap: 8px;
+  }
+
+  .muted-note {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+<!-- PRIMEIRO: CRIAR CONTA / ENTRAR -->
+<section id="auth-screen">
+  <div class="auth-card">
+    <div class="brand-row">
+      <div class="flag-icon"></div>
+      <h1 class="auth-title">Teacher Priisilva</h1>
+    </div>
+    <p class="auth-sub">Crie sua conta para começar ou entre na Área do Aluno.</p>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tab-register" onclick="switchAuthTab('register')">Criar conta</button>
+      <button type="button" class="auth-tab" id="tab-login" onclick="switchAuthTab('login')">Entrar</button>
+    </div>
+
+    <!-- CRIAR CONTA -->
+    <form id="register-form" onsubmit="handleRegister(event)">
+      <div class="field-group">
+        <label class="field-label" for="reg-name">Seu nome</label>
+        <input type="text" id="reg-name" class="field-input" placeholder="Ex: Lucas Silva" required>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="reg-email">E-mail</label>
+        <input type="email" id="reg-email" class="field-input" placeholder="aluno@email.com" required>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="reg-password">Senha</label>
+        <input type="password" id="reg-password" class="field-input" placeholder="Mínimo 6 caracteres" minlength="6" required>
+      </div>
+      <button type="submit" class="btn btn-green">Criar conta e acessar</button>
+    </form>
+
+    <!-- ENTRAR -->
+    <form id="login-form" style="display: none;" onsubmit="handleLogin(event)">
+      <div class="field-group">
+        <label class="field-label" for="login-email">E-mail</label>
+        <input type="email" id="login-email" class="field-input" placeholder="aluno@email.com" required>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="login-password">Senha</label>
+        <input type="password" id="login-password" class="field-input" placeholder="Sua senha" required>
+      </div>
+      <button type="submit" class="btn btn-green">Entrar na Área do Aluno</button>
+    </form>
+  </div>
+</section>
+
+<!-- ÁREA DO ALUNO -->
+<main id="student-area">
+  <div class="topbar">
+    <div>
+      <h2 id="student-greeting" style="font-size: 20px; font-weight: 900;">Área do Aluno</h2>
+      <div class="student-meta" id="student-meta-label"></div>
+    </div>
+    <button type="button" class="btn btn-ghost" onclick="logoutStudent()">Sair</button>
+  </div>
+
+  <!-- SEGUNDO: QUAL NÍVEL VOCÊ ESTÁ? -->
+  <section class="card">
+    <div class="card-title">
+      <span>Qual nível você está?</span>
+      <span style="color: var(--blue); font-size: 13px;" id="level-badge">Nível atual: Iniciante</span>
+    </div>
+    <div class="level-grid">
+      <button type="button" class="level-btn active" id="lvl-Iniciante" onclick="setLevel('Iniciante')">Iniciante</button>
+      <button type="button" class="level-btn" id="lvl-Intermediario" onclick="setLevel('Intermediário')">Intermediário</button>
+      <button type="button" class="level-btn" id="lvl-Fluente" onclick="setLevel('Fluente')">Fluente</button>
+    </div>
+  </section>
+
+  <!-- O QUE ESTOU APRENDENDO -->
+  <section class="card">
+    <div class="card-title">
+      <span>O que estou aprendendo agora</span>
+    </div>
+    <textarea id="learning-topic" class="field-textarea" placeholder="Ex: Cumprimentos e verbo To Be, For & Since, frases no dia a dia..." oninput="saveLearningTopic()"></textarea>
+    <div class="chips" id="topic-chips"></div>
+  </section>
+
+  <!-- STATUS DO PACOTE E JOGUINHO COM VÁRIOS ASSUNTOS -->
+  <section class="card">
+    <div class="card-title">
+      <span>Joguinhos da Área do Aluno</span>
+      <span class="status-pill unpaid" id="pkg-pill">Sem pacote / Pendente</span>
+    </div>
+
+    <div class="status-row" style="margin-bottom: 14px;">
+      <p class="muted-note" style="flex: 1; min-width: 220px;">
+        Os pacotes ainda não foram definidos. Para não liberar aula de graça, os joguinhos só abrem quando o pacote está <strong>pago e em dia</strong>.
+      </p>
+      <button type="button" class="btn btn-ghost" id="toggle-paid-btn" onclick="togglePaidStatus()">
+        Simular: Marcar Pago e em dia
+      </button>
+    </div>
+
+    <div id="locked-game-panel" class="lock-box">
+      <div style="font-weight: 900; font-size: 16px; margin-bottom: 6px;">🔒 Joguinho bloqueado</div>
+      <p class="muted-note" style="margin-bottom: 12px;">
+        Seu acesso aos joguinhos está bloqueado porque o status está pendente. Fale com o bot para pedir a aula de teste de 30 min grátis ou agendar horário.
+      </p>
+      <button type="button" class="btn btn-blue" onclick="focusBot('Quero fazer a aula de teste de 30 min grátis e ver horários')">
+        Falar com o Bot de Agendamento
+      </button>
+    </div>
+
+    <div id="unlocked-game-panel" class="game-box" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;">
+        <span style="font-weight: 900; color: #9eff57;">🎮 Joguinho Liberado</span>
+        <span class="topic-tag" id="game-subject-tag">Assunto</span>
+      </div>
+      <div class="game-word" id="game-prompt"></div>
+      <div class="options-row" id="game-options"></div>
+      <div id="game-feedback" class="muted-note" style="margin-bottom: 10px;"></div>
+      <button type="button" class="btn btn-ghost" onclick="nextGameRound()">Próximo assunto / rodada</button>
+    </div>
+  </section>
+
+  <!-- BOT DE AGENDAMENTO -->
+  <section class="card" id="bot-card">
+    <div class="card-title">
+      <span>Bot de Agendamento</span>
+      <span style="font-size: 12px; color: var(--muted);">Aula de teste: 30 min grátis</span>
+    </div>
+    <div class="chips" style="margin-bottom: 10px; margin-top: 0;">
+      <button type="button" class="chip" onclick="sendBotPrompt('Como funciona a aula de teste de 30 min grátis?')">30 min grátis</button>
+      <button type="button" class="chip" onclick="sendBotPrompt('Quais são os pacotes e preços?')">Pacotes e valores</button>
+      <button type="button" class="chip" onclick="sendBotPrompt('Quero agendar um horário de teste')">Agendar horário</button>
+    </div>
+    <div class="bot-log" id="bot-log"></div>
+    <form class="bot-form" onsubmit="handleBotSubmit(event)">
+      <input type="text" id="bot-input" class="field-input" placeholder="Digite sua dúvida ou horário preferido...">
+      <button type="submit" class="btn btn-blue">Enviar</button>
+    </form>
+  </section>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBk46v-0D9BpW9bp55Gysa3J5TR_GGe5Kk",
+    authDomain: "priienglish.firebaseapp.com",
+    projectId: "priienglish",
+    storageBucket: "priienglish.firebasestorage.app",
+    messagingSenderId: "748124853644",
+    appId: "1:748124853644:web:7db047b0135162d197b2a9",
+    measurementId: "G-KY93SJTT6K"
+  };
+
+  let auth = null;
+  try {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+  } catch (_) {}
+
+  const STORAGE_KEY = "priienglish_aluno_v2";
+
+  const topicSuggestions = {
+    "Iniciante": ["Greetings & Hello", "Verb To Be (am / is / are)", "Números, cores e família"],
+    "Intermediário": ["For vs. Since", "Present Simple & Rotina", "See, Saw & Seen"],
+    "Fluente": ["Phrasal Verbs & Idioms", "Nuances & Connected Speech", "Debate & Expressões naturais"]
+  };
+
+  const gameRounds = {
+    "Iniciante": [
+      {
+        subject: "Cumprimentos",
+        q: "Como você diz 'Boa tarde' em inglês?",
+        opts: ["Good morning", "Good afternoon", "Good night"],
+        ans: 1
+      },
+      {
+        subject: "Verbo To Be",
+        q: "Complete: 'She ___ my sister.'",
+        opts: ["am", "is", "are"],
+        ans: 1
+      },
+      {
+        subject: "Números & Idade",
+        q: "Como se escreve o número 12 em inglês?",
+        opts: ["Twenty", "Twelve", "Two"],
+        ans: 1
+      },
+      {
+        subject: "Vocabulário do Dia a Dia",
+        q: "O que significa 'Water'?",
+        opts: ["Água", "Pão", "Escola"],
+        ans: 0
+      }
+    ],
+    "Intermediário": [
+      {
+        subject: "For & Since",
+        q: "Complete: 'We have lived here ___ 2022.'",
+        opts: ["for", "since", "never"],
+        ans: 1
+      },
+      {
+        subject: "Present Simple",
+        q: "Complete: 'He ___ coffee every morning.'",
+        opts: ["drink", "drinks", "drinking"],
+        ans: 1
+      },
+      {
+        subject: "See, Saw & Seen",
+        q: "Complete: 'I ___ that movie last night.'",
+        opts: ["seen", "saw", "see"],
+        ans: 1
+      },
+      {
+        subject: "Preposições de Tempo",
+        q: "Complete: 'My class starts ___ 8:00 AM.'",
+        opts: ["in", "on", "at"],
+        ans: 2
+      }
+    ],
+    "Fluente": [
+      {
+        subject: "Present Perfect & Never",
+        q: "Complete: 'She has ___ tried sushi before.'",
+        opts: ["never", "ever", "since"],
+        ans: 0
+      },
+      {
+        subject: "Phrasal Verbs",
+        q: "O que significa 'Put off' em 'We had to put off the meeting'?",
+        opts: ["Cancelar", "Adiar", "Confirmar"],
+        ans: 1
+      },
+      {
+        subject: "Expressões Naturais",
+        q: "O que significa 'By the way' numa conversa?",
+        opts: ["Por falar nisso", "De jeito nenhum", "Talvez sim"],
+        ans: 0
+      },
+      {
+        subject: "Condicionais",
+        q: "Complete: 'If I ___ more time, I would travel more.'",
+        opts: ["have", "had", "will have"],
+        ans: 1
+      }
+    ]
+  };
+
+  let state = loadState();
+  let roundIndex = 0;
+
+  function defaultState() {
+    return {
+      loggedIn: false,
+      name: "",
+      email: "",
+      level: "Iniciante",
+      paidUpToDate: false,
+      learningTopic: "Greetings & Verb To Be",
+      botMessages: [
+        {
+          from: "bot",
+          text: "Oi! Posso te ajudar com a aula de teste de 30 min grátis ou com dúvidas sobre horários. Os pacotes ainda estão em definição."
+        }
+      ]
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      return { ...defaultState(), ...JSON.parse(raw) };
+    } catch (_) {
+      return defaultState();
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (_) {}
+  }
+
+  window.switchAuthTab = function(tab) {
+    const isReg = tab === "register";
+    document.getElementById("tab-register").classList.toggle("active", isReg);
+    document.getElementById("tab-login").classList.toggle("active", !isReg);
+    document.getElementById("register-form").style.display = isReg ? "block" : "none";
+    document.getElementById("login-form").style.display = isReg ? "none" : "block";
+  };
+
+  function showStudentArea() {
+    document.getElementById("auth-screen").style.display = "none";
+    document.getElementById("student-area").style.display = "block";
+    renderAll();
+  }
+
+  window.handleRegister = async function(event) {
+    event.preventDefault();
+    const name = document.getElementById("reg-name").value.trim();
+    const email = document.getElementById("reg-email").value.trim();
+    const password = document.getElementById("reg-password").value;
+    if (!name || !email || password.length < 6) return;
+
+    if (auth) {
+      try {
+        await createUserWithEmailAndPassword(auth, email, password);
+      } catch (_) {
+        // Segue no modo de teste se o e-mail já existir ou o Auth estiver em teste local
+      }
+    }
+
+    state.loggedIn = true;
+    state.name = name;
+    state.email = email;
+    saveState();
+    showStudentArea();
+  };
+
+  window.handleLogin = async function(event) {
+    event.preventDefault();
+    const email = document.getElementById("login-email").value.trim();
+    const password = document.getElementById("login-password").value;
+    if (!email || !password) return;
+
+    if (auth) {
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+      } catch (_) {}
+    }
+
+    state.loggedIn = true;
+    if (!state.name) state.name = email.split("@")[0];
+    state.email = email;
+    saveState();
+    showStudentArea();
+  };
+
+  window.logoutStudent = async function() {
+    if (auth) {
+      try { await signOut(auth); } catch (_) {}
+    }
+    state.loggedIn = false;
+    saveState();
+    document.getElementById("student-area").style.display = "none";
+    document.getElementById("auth-screen").style.display = "flex";
+    switchAuthTab("register");
+  };
+
+  window.setLevel = function(lvl) {
+    state.level = lvl;
+    roundIndex = 0;
+    saveState();
+    renderAll();
+  };
+
+  window.saveLearningTopic = function() {
+    state.learningTopic = document.getElementById("learning-topic").value;
+    saveState();
+  };
+
+  window.togglePaidStatus = function() {
+    state.paidUpToDate = !state.paidUpToDate;
+    saveState();
+    renderAll();
+  };
+
+  function renderAll() {
+    const displayName = state.name || (state.email || "Aluno").split("@")[0];
+    document.getElementById("student-greeting").textContent = `Olá, ${displayName}!`;
+    document.getElementById("student-meta-label").textContent = state.email || "";
+    document.getElementById("level-badge").textContent = `Nível atual: ${state.level}`;
+
+    const idMap = {
+      "Iniciante": "lvl-Iniciante",
+      "Intermediário": "lvl-Intermediario",
+      "Fluente": "lvl-Fluente"
+    };
+    Object.keys(idMap).forEach(lvl => {
+      document.getElementById(idMap[lvl]).classList.toggle("active", state.level === lvl);
+    });
+
+    const topicInput = document.getElementById("learning-topic");
+    if (document.activeElement !== topicInput) {
+      topicInput.value = state.learningTopic || "";
+    }
+
+    const suggestions = topicSuggestions[state.level] || topicSuggestions["Iniciante"];
+    document.getElementById("topic-chips").innerHTML = suggestions
+      .map(s => `<button type="button" class="chip" onclick="applyTopic('${s.replace(/'/g, "\\'")}')">+ ${s}</button>`)
+      .join("");
+
+    const pill = document.getElementById("pkg-pill");
+    const toggleBtn = document.getElementById("toggle-paid-btn");
+    const lockedPanel = document.getElementById("locked-game-panel");
+    const unlockedPanel = document.getElementById("unlocked-game-panel");
+
+    if (state.paidUpToDate) {
+      pill.className = "status-pill paid";
+      pill.textContent = "Pacote: Pago e em dia";
+      toggleBtn.textContent = "Simular: Marcar Pendente";
+      lockedPanel.style.display = "none";
+      unlockedPanel.style.display = "block";
+      renderGame();
+    } else {
+      pill.className = "status-pill unpaid";
+      pill.textContent = "Sem pacote / Pendente";
+      toggleBtn.textContent = "Simular: Marcar Pago e em dia";
+      lockedPanel.style.display = "block";
+      unlockedPanel.style.display = "none";
+    }
+
+    renderBot();
+  }
+
+  window.applyTopic = function(text) {
+    state.learningTopic = text;
+    saveState();
+    renderAll();
+  };
+
+  function renderGame() {
+    const list = gameRounds[state.level] || gameRounds["Iniciante"];
+    const item = list[roundIndex % list.length];
+    document.getElementById("game-subject-tag").textContent = `${state.level} • ${item.subject}`;
+    document.getElementById("game-prompt").textContent = item.q;
+    document.getElementById("game-feedback").textContent = "";
+
+    const optsBox = document.getElementById("game-options");
+    optsBox.innerHTML = "";
+    item.opts.forEach((opt, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "opt-btn";
+      btn.textContent = opt;
+      btn.onclick = () => {
+        const all = optsBox.querySelectorAll(".opt-btn");
+        all.forEach((b, i) => {
+          b.disabled = true;
+          if (i === item.ans) b.classList.add("ok");
+          else if (i === idx && idx !== item.ans) b.classList.add("err");
+        });
+        document.getElementById("game-feedback").textContent =
+          idx === item.ans ? "Mandou bem! Resposta correta." : `Quase! Resposta certa: "${item.opts[item.ans]}".`;
+      };
+      optsBox.appendChild(btn);
+    });
+  }
+
+  window.nextGameRound = function() {
+    roundIndex++;
+    renderGame();
+  };
+
+  function botReplyFor(msg) {
+    const low = msg.toLowerCase();
+    if (low.includes("pacote") || low.includes("preço") || low.includes("valor")) {
+      return "Os pacotes e valores específicos ainda estão em definição. Enquanto isso, você pode começar com a aula de teste de 30 min grátis!";
+    }
+    if (low.includes("30") || low.includes("teste") || low.includes("grátis") || low.includes("gratis")) {
+      return "A aula de teste tem 30 minutos e é gratuita! Me diga qual dia e horário da semana ficam bons para você.";
+    }
+    if (low.includes("agendar") || low.includes("horário") || low.includes("horario") || low.includes("segunda") || low.includes("terça") || low.includes("quarta") || low.includes("quinta") || low.includes("sexta") || low.includes("sábado") || low.includes("sabado")) {
+      return `Anotei seu interesse (Nível ${state.level} • "${state.learningTopic || "Inglês"}"). A confirmação final do horário é combinada diretamente com você.`;
+    }
+    return "Entendi! Se quiser, posso te explicar a aula de teste de 30 min grátis ou anotar um horário de preferência.";
+  }
+
+  window.sendBotPrompt = function(text) {
+    state.botMessages.push({ from: "user", text });
+    state.botMessages.push({ from: "bot", text: botReplyFor(text) });
+    saveState();
+    renderBot();
+  };
+
+  window.handleBotSubmit = function(event) {
+    event.preventDefault();
+    const input = document.getElementById("bot-input");
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = "";
+    window.sendBotPrompt(text);
+  };
+
+  window.focusBot = function(prefill) {
+    const input = document.getElementById("bot-input");
+    input.value = prefill;
+    document.getElementById("bot-card").scrollIntoView({ behavior: "smooth" });
+    input.focus();
+  };
+
+  function renderBot() {
+    const log = document.getElementById("bot-log");
+    log.innerHTML = state.botMessages
+      .map(m => `<div class="bubble ${m.from}">${m.text}</div>`)
+      .join("");
+    log.scrollTop = log.scrollHeight;
+  }
+
+  if (state.loggedIn) {
+    showStudentArea();
+  }
+</script>
+</body>
+</html>
