@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Priisilva | Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #131f24;
+    --panel: #1a2b32;
+    --panel-light: #22363f;
+    --green: #58cc02;
+    --green-dark: #46a302;
+    --blue: #1cb0f6;
+    --blue-dark: #1480b5;
+    --red: #ff4b4b;
+    --ink: #ffffff;
+    --muted: #afafaf;
+    --border: #37464f;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 390px;
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-bottom-width: 6px;
+    border-radius: 22px;
+    padding: 26px 22px;
+  }
+
+  h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 900;
+    text-align: center;
+  }
+  .sub {
+    margin: 0 0 20px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: var(--bg);
+    padding: 5px;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    margin-bottom: 18px;
+  }
+  .tab {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    font-family: inherit;
+    font-weight: 900;
+    font-size: 13px;
+    padding: 9px;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  .tab.active {
+    background: var(--panel-light);
+    color: #fff;
+  }
+
+  .field {
+    margin-bottom: 14px;
+  }
+  label {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  input {
+    width: 100%;
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 13px;
+    padding: 12px 14px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    outline: none;
+  }
+  input:focus {
+    border-color: var(--blue);
+  }
+
+  .btn {
+    width: 100%;
+    margin-top: 6px;
+    background: var(--green);
+    border: none;
+    border-bottom: 5px solid var(--green-dark);
+    border-radius: 15px;
+    padding: 14px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 15.5px;
+    font-weight: 900;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .btn.create {
+    background: var(--blue);
+    border-bottom-color: var(--blue-dark);
+  }
+  .btn:active {
+    transform: translateY(2px);
+    border-bottom-width: 3px;
+  }
+
+  .msg {
+    display: none;
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+  }
+  .msg.err {
+    display: block;
+    background: rgba(255, 75, 75, 0.16);
+    border: 1.5px solid var(--red);
+    color: #ff9b9b;
+  }
+  .msg.ok {
+    display: block;
+    background: rgba(88, 204, 2, 0.16);
+    border: 1.5px solid var(--green);
+    color: #9bf556;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Teacher Priisilva</h1>
+  <p class="sub" id="sub-text">Entre com login e senha para acessar</p>
+
+  <div class="tabs">
+    <button type="button" class="tab active" id="tab-login" onclick="setMode('login')">Entrar</button>
+    <button type="button" class="tab" id="tab-create" onclick="setMode('create')">Criar Conta</button>
+  </div>
+
+  <form id="login-form" onsubmit="doLogin(event)">
+    <div class="field">
+      <label for="login-user">Login</label>
+      <input type="text" id="login-user" placeholder="Seu login" required>
+    </div>
+    <div class="field">
+      <label for="login-pass">Senha</label>
+      <input type="password" id="login-pass" placeholder="Sua senha" required>
+    </div>
+    <button type="submit" class="btn">Entrar</button>
+  </form>
+
+  <form id="create-form" style="display:none;" onsubmit="doCreate(event)">
+    <div class="field">
+      <label for="create-user">Login</label>
+      <input type="text" id="create-user" placeholder="Escolha um login" required>
+    </div>
+    <div class="field">
+      <label for="create-pass">Senha</label>
+      <input type="password" id="create-pass" placeholder="Crie uma senha" required>
+    </div>
+    <button type="submit" class="btn create">Criar Conta</button>
+  </form>
+
+  <div class="msg" id="msg"></div>
+</div>
+
+<script>
+const USERS_KEY = "priisilva_users_db_v1";
+const SESSION_KEY = "priisilva_current_user_v1";
+
+function setMode(mode) {
+  const isLogin = mode === "login";
+  document.getElementById("tab-login").classList.toggle("active", isLogin);
+  document.getElementById("tab-create").classList.toggle("active", !isLogin);
+  document.getElementById("login-form").style.display = isLogin ? "block" : "none";
+  document.getElementById("create-form").style.display = isLogin ? "none" : "block";
+  document.getElementById("sub-text").textContent = isLogin
+    ? "Entre com login e senha para acessar"
+    : "Crie seu login e senha para ir ao aluno.html";
+  document.getElementById("msg").className = "msg";
+}
+
+function showMsg(text, ok = false) {
+  const el = document.getElementById("msg");
+  el.textContent = text;
+  el.className = "msg " + (ok ? "ok" : "err");
+}
+
+function getUsers() {
+  return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+}
+
+function doCreate(e) {
+  e.preventDefault();
+  const user = document.getElementById("create-user").value.trim().toLowerCase();
+  const pass = document.getElementById("create-pass").value;
+
+  if (!user || !pass) return;
+
+  const users = getUsers();
+  if (users.some(u => u.user === user)) {
+    showMsg("Esse login já existe.");
+    return;
+  }
+
+  users.push({ name: user, user, pass, level: "Iniciante" });
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+  localStorage.setItem(SESSION_KEY, JSON.stringify({ name: user, user, level: "Iniciante" }));
+
+  showMsg("Conta criada! Indo para aluno.html...", true);
+  setTimeout(() => { window.location.href = "aluno.html"; }, 500);
+}
+
+function doLogin(e) {
+  e.preventDefault();
+  const user = document.getElementById("login-user").value.trim().toLowerCase();
+  const pass = document.getElementById("login-pass").value;
+
+  const users = getUsers();
+  const found = users.find(u => u.user === user && u.pass === pass);
+
+  if (!found) {
+    showMsg("Login ou senha inválidos.");
+    return;
+  }
+
+  localStorage.setItem(SESSION_KEY, JSON.stringify({
+    name: found.name || found.user,
+    user: found.user,
+    level: found.level || "Iniciante"
+  }));
+
+  showMsg("Entrando em aluno.html...", true);
+  setTimeout(() => { window.location.href = "aluno.html"; }, 400);
+}
+</script>
+</body>
+</html>
