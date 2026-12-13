@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Priisilva | Aprenda Inglês Jogando</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #131f24;
+    --panel: #1a2b32;
+    --panel-light: #22363f;
+    --green: #58cc02;
+    --green-dark: #46a302;
+    --blue: #1cb0f6;
+    --blue-dark: #1480b5;
+    --gold: #ffc800;
+    --gold-dark: #cc9e00;
+    --purple: #ce82ff;
+    --ink: #ffffff;
+    --muted: #afafaf;
+    --border: #37464f;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  .snow-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .flake {
+    position: absolute;
+    color: #9ad8f5;
+    opacity: 0.4;
+    animation: drift linear infinite;
+  }
+  @keyframes drift {
+    0% { transform: translateY(-20px) rotate(0deg); }
+    100% { transform: translateY(105vh) rotate(360deg); }
+  }
+
+  /* NAVBAR */
+  .navbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(19, 31, 36, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 2px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: #fff;
+  }
+  .brand-pill {
+    background: var(--blue);
+    border-bottom: 3px solid var(--blue-dark);
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+  }
+  .brand-name {
+    font-size: 19px;
+    font-weight: 900;
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .btn-nav-login {
+    text-decoration: none;
+    background: var(--panel-light);
+    border: 2px solid var(--border);
+    border-bottom-width: 4px;
+    color: #fff;
+    font-weight: 900;
+    font-size: 13.5px;
+    padding: 8px 15px;
+    border-radius: 13px;
+    transition: transform 0.1s;
+  }
+  .btn-nav-login:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
+  .btn-nav-student {
+    text-decoration: none;
+    background: var(--green);
+    border-bottom: 4px solid var(--green-dark);
+    color: #fff;
+    font-weight: 900;
+    font-size: 13.5px;
+    padding: 9px 16px;
+    border-radius: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .btn-nav-student:active {
+    transform: translateY(2px);
+    border-bottom-width: 2px;
+  }
+
+  /* HERO */
+  .container {
+    position: relative;
+    z-index: 10;
+    max-width: 1020px;
+    margin: 0 auto;
+    padding: 36px 18px 60px;
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 28px;
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-bottom-width: 7px;
+    border-radius: 26px;
+    padding: 32px 28px;
+    margin-bottom: 28px;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  }
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; text-align: center; padding: 24px 20px; }
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(28, 176, 246, 0.16);
+    border: 1.5px solid var(--blue);
+    color: #7dd3fc;
+    font-size: 12px;
+    font-weight: 900;
+    padding: 5px 12px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 12px;
+  }
+  .hero h1 {
+    margin: 0 0 12px;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1.18;
+  }
+  .hero h1 span {
+    color: var(--green);
+  }
+  .hero p {
+    margin: 0 0 22px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #cbd5e1;
+    line-height: 1.5;
+  }
+  .hero-cta-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 760px) {
+    .hero-cta-row { justify-content: center; }
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    background: var(--green);
+    border-bottom: 5px solid var(--green-dark);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 15px 24px;
+    border-radius: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: transform 0.1s;
+  }
+  .btn-primary:active {
+    transform: translateY(3px);
+    border-bottom-width: 2px;
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    background: var(--panel-light);
+    border: 2px solid var(--border);
+    border-bottom-width: 5px;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 900;
+    padding: 13px 20px;
+    border-radius: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-mascot-box {
+    background: var(--bg);
+    border: 2px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+    text-align: center;
+  }
+  .mascot-bubble {
+    margin-top: 12px;
+    background: var(--panel-light);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 12px;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #f1f5f9;
+  }
+  .mascot-bubble b {
+    color: var(--green);
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  /* FEATURES */
+  .section-title {
+    margin: 0 0 14px;
+    font-size: 20px;
+    font-weight: 900;
+  }
+  .levels-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .level-card {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-bottom-width: 5px;
+    border-radius: 18px;
+    padding: 16px;
+  }
+  .level-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 99px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .level-card h3 {
+    margin: 0 0 6px;
+    font-size: 16.5px;
+    font-weight: 900;
+  }
+  .level-card p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+    border-top: 2px solid var(--border);
+    padding-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<div class="snow-layer" id="snow-layer"></div>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <span class="brand-pill">🇺🇸 ENGLISH</span>
+      <span class="brand-name">Teacher Priisilva</span>
+    </a>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-nav-login" id="nav-login-link">Entrar / Criar Conta</a>
+      <a href="aluno.html" class="btn-nav-student" id="nav-student-link">Área do Aluno 🚀</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="hero-badge">✨ Plataforma Interativa de Inglês</div>
+      <h1>Aprenda Inglês de verdade com missões <span>divertidas e práticas</span></h1>
+      <p>
+        Treine vocabulário, pronúncia com áudio nativo e gramática do nível Kids ao Fluente no portal exclusivo dos alunos da <b>Teacher Priisilva</b>.
+      </p>
+      <div class="hero-cta-row">
+        <a href="aluno.html" class="btn-primary" id="hero-main-btn">Entrar na Área do Aluno 🚀</a>
+        <a href="login.html" class="btn-secondary" id="hero-sec-btn">Criar Minha Conta</a>
+      </div>
+    </div>
+
+    <div class="hero-mascot-box">
+      <svg viewBox="0 0 120 120" width="96" height="96" xmlns="http://www.w3.org/2000/svg">
+        <path d="M24 58 L14 38 L30 42 L24 20 L44 32 L54 10 L66 30 L84 14 L82 36 L102 28 L92 50 L106 58 L92 64 L28 64 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M32 94 L88 94 L94 114 L26 114 Z" fill="#2D6A4F" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect x="33" y="50" width="54" height="46" rx="22" fill="#FDE2C4" stroke="#0F172A" stroke-width="3.5"/>
+        <path d="M33 70 Q60 75 87 70 L85 82 Q60 100 35 82 Z" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+        <path d="M30 48 Q60 44 90 54 L88 68 Q58 58 29 61 Z" fill="#2B3A4A" stroke="#0F172A" stroke-width="3.5"/>
+        <rect x="44" y="48" width="32" height="14" rx="4" transform="rotate(6 60 55)" fill="#CBD5E1" stroke="#0F172A" stroke-width="2.5"/>
+        <path d="M41 64 Q47 60 53 64" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="47" cy="65" r="2.3" fill="#0F172A"/>
+      </svg>
+      <div class="mascot-bubble">
+        <b>Kakashi Sensei</b>
+        <span id="welcome-status">Yo! Clique em "Área do Aluno" para começar suas 150 missões de inglês!</span>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="section-title">📚 Trilhas Disponíveis na Área do Aluno</h2>
+  <section class="levels-grid">
+    <div class="level-card">
+      <span class="level-pill" style="background:rgba(255,200,0,0.18); color:var(--gold); border:1.5px solid var(--gold);">Kids</span>
+      <h3>Verbo To Be & Cores</h3>
+      <p>Missões leves com áudio, animais, família e frases iniciais para crianças.</p>
+    </div>
+    <div class="level-card">
+      <span class="level-pill" style="background:rgba(88,204,2,0.18); color:#9bf556; border:1.5px solid var(--green);">Iniciante</span>
+      <h3>Rotina & For / Since</h3>
+      <p>Domine o dia a dia, Present Simple, perguntas e expressões de tempo.</p>
+    </div>
+    <div class="level-card">
+      <span class="level-pill" style="background:rgba(28,176,246,0.18); color:#7dd3fc; border:1.5px solid var(--blue);">Intermediário</span>
+      <h3>Futuro, Modais & Phrasal</h3>
+      <p>Ganhe segurança para conversar sobre planos, conselhos e comparações.</p>
+    </div>
+    <div class="level-card">
+      <span class="level-pill" style="background:rgba(206,130,255,0.18); color:#e9d5ff; border:1.5px solid var(--purple);">Fluente</span>
+      <h3>Idioms & Conditionals</h3>
+      <p>Expressões naturais de nativos, estruturas avançadas e fluência real.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    © 2026 Teacher Priisilva • Todos os direitos reservados
+  </footer>
+</main>
+
+<script>
+const SESSION_KEY = "priisilva_current_user_v1";
+
+function initSnow() {
+  const layer = document.getElementById("snow-layer");
+  const symbols = ["❄", "•", "✦", "⭐"];
+  for (let i = 0; i < 16; i++) {
+    const el = document.createElement("span");
+    el.className = "flake";
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = Math.random() * 100 + "vw";
+    el.style.fontSize = (10 + Math.random() * 10) + "px";
+    el.style.animationDuration = (10 + Math.random() * 12) + "s";
+    el.style.animationDelay = (-Math.random() * 15) + "s";
+    layer.appendChild(el);
+  }
+}
+
+function checkLoggedUser() {
+  try {
+    const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+    if (session && session.name) {
+      document.getElementById("nav-login-link").textContent = `Olá, ${session.name}`;
+      document.getElementById("hero-main-btn").textContent = `Continuar como ${session.name} 🚀`;
+      document.getElementById("hero-sec-btn").textContent = "Trocar de Conta";
+      document.getElementById("welcome-status").textContent = `Yo, ${session.name}! Sua sessão já está ativa. Bora para a Área do Aluno!`;
+    }
+  } catch {}
+}
+
+initSnow();
+checkLoggedUser();
+</script>
+</body>
+</html>
